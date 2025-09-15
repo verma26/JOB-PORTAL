@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "JobPortal - Online Assessment (OA)",
+    "description": "Collection for Question, Assessment and Coding endpoints (use {{baseUrl}} variable)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "jobportal-oa-collection"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "candidateId", "value": "cand123" },
+    { "key": "jobId", "value": "job123" },
+    { "key": "questionId", "value": "" },
+    { "key": "assessmentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1 - Add MCQ Question (aptitude)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"aptitude\",\n  \"question\": \"What is 25% of 240?\",\n  \"options\": [\"40\",\"50\",\"60\",\"70\"],\n  \"answer\": \"60\",\n  \"difficulty\": \"easy\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/questions" }
+      }
+    },
+    {
+      "name": "2 - Add Coding Question",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"coding\",\n  \"question\": \"Write a function that returns sum of two integers given as input lines.\",\n  \"options\": [],\n  \"answer\": \"\",\n  \"difficulty\": \"medium\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/questions" }
+      }
+    },
+    {
+      "name": "3 - Get All Questions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/questions" }
+      }
+    },
+    {
+      "name": "4 - Get Questions by Type (aptitude/core/coding)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/questions/type/{{questionType}}", "variable": [{ "key": "questionType", "value": "aptitude" }] }
+      }
+    },
+    {
+      "name": "5 - Get Questions by Difficulty",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/questions/difficulty/{{difficulty}}", "variable": [{ "key": "difficulty", "value": "easy" }] }
+      }
+    },
+    {
+      "name": "6 - Assign Assessment (HR -> assign test to candidate)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jobId\": \"{{jobId}}\",\n  \"candidateId\": \"{{candidateId}}\",\n  \"status\": \"pending\",\n  \"score\": {},\n  \"result\": null\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/assessments" }
+      }
+    },
+    {
+      "name": "7 - Get Assessments for Candidate",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/assessments/candidate/{{candidateId}}" }
+      }
+    },
+    {
+      "name": "8 - Get Assessments for Job",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/assessments/job/{{jobId}}" }
+      }
+    },
+    {
+      "name": "9 - Update Assessment Result (HR) - sample body",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\",\n  \"score\": { \"aptitude\": 8, \"core\": 12, \"coding\": 20 },\n  \"result\": \"pass\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/assessments/{{assessmentId}}" }
+      }
+    },
+    {
+      "name": "10 - Submit Coding (candidate)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"candidateId\": \"{{candidateId}}\",\n  \"questionId\": \"{{questionId}}\",\n  \"code\": \"# example pseudo code\\nprint('hello')\",\n  \"language\": \"python\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/coding/submit" }
+      }
+    },
+    {
+      "name": "11 - Get Coding Submissions for Candidate",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/coding/candidate/{{candidateId}}" }
+      }
+    },
+    {
+      "name": "12 - Get Coding Submissions for Question",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/coding/question/{{questionId}}" }
+      }
+    }
+  ]
+}

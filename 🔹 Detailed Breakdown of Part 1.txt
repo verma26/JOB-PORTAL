@@ -1,0 +1,75 @@
+🔹 Detailed Breakdown of Part 1
+1. Actors (Users)
+
+Admin / Company HR – posts jobs, manages applications.
+
+Candidate / Student – browses jobs, applies, tracks status.
+
+System – handles storage, notifications, and tracking.
+
+2. Core Features
+(a) Job Posting (by HR/Admin)
+
+Create a job post with:
+
+Job Title
+
+Description
+
+Skills Required
+
+Salary Range / Stipend
+
+Location (onsite/remote/hybrid)
+
+Application Deadline
+
+Edit/Delete job postings.
+
+Make jobs active/inactive.
+
+(b) Job Browsing (by Candidate)
+
+View all active jobs.
+
+Search/filter by title, skills, location.
+
+View job details.
+
+(c) Application Tracking
+
+Candidate applies to a job → application stored.
+
+Status updates (by HR/Admin):
+
+Applied → Under Review → Shortlisted → Rejected → Selected.
+
+Candidate can see their status in dashboard.
+
+HR/Admin can filter applicants by skills, experience, etc.
+
+3. Database (High-Level)
+
+Users Table: (UserID, Name, Email, Role [HR/Student], etc.)
+
+Jobs Table: (JobID, Title, Description, Skills, Location, Deadline, HRID)
+
+Applications Table: (AppID, UserID, JobID, Status, DateApplied)
+
+4. UI (Basic Flow)
+
+Admin/HR Dashboard:
+
+Post job
+
+View applications for each job
+
+Update status
+
+Candidate Dashboard:
+
+Browse jobs
+
+Apply
+
+Track applications
