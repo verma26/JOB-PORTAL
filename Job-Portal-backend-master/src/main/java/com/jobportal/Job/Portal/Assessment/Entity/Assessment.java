@@ -11,13 +11,12 @@ public class Assessment {
     @Id
     private String id;
 
-    private String jobId;        // HR assigns
-    private String candidateId;  // Candidate linked
-    private String status;
-    private String result;   // ✅ added this
-// "Pending", "Completed"
-
-    // Optional but useful
+    private String jobId;
+    private String candidateId;
+    private String status;        // Pending, Completed
+    private String result;        // Pass/Fail
     private Integer score;
     private String remarks;
+
+    private String oaTemplateId;  // ✅ link to OA template
 }

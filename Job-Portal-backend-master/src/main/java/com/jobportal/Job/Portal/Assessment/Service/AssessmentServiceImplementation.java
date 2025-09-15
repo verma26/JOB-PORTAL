@@ -12,36 +12,42 @@ import java.util.List;
 public class AssessmentServiceImplementation implements AssessmentService {
 
     @Autowired
-    private AssessmentRepository assessmentRepository;
+    private AssessmentRepository repository;
 
     @Override
-    public Assessment assignAssessment(AssessmentDTO assessmentDTO) {
+    public Assessment assignAssessment(AssessmentDTO dto) {
         Assessment assessment = new Assessment();
-        assessment.setJobId(assessmentDTO.getJobId());
-        assessment.setCandidateId(assessmentDTO.getCandidateId());
-        assessment.setStatus("pending"); // default when assigned
-        assessment.setScore(assessmentDTO.getScore());
-        assessment.setResult(assessmentDTO.getResult());
-        return assessmentRepository.save(assessment);
+        assessment.setJobId(dto.getJobId());
+        assessment.setCandidateId(dto.getCandidateId());
+        assessment.setStatus("Pending"); // default
+        assessment.setOaTemplateId(dto.getOaTemplateId()); // ✅ new link
+        assessment.setScore(dto.getScore());
+        assessment.setRemarks(dto.getRemarks());
+        assessment.setResult(dto.getResult());
+
+        return repository.save(assessment);
     }
 
     @Override
     public List<Assessment> getAssessmentsForCandidate(String candidateId) {
-        return assessmentRepository.findByCandidateId(candidateId);
+        return repository.findByCandidateId(candidateId);
     }
 
     @Override
     public List<Assessment> getAssessmentsForJob(String jobId) {
-        return assessmentRepository.findByJobId(jobId);
+        return repository.findByJobId(jobId);
     }
 
     @Override
-    public Assessment updateAssessmentResult(String assessmentId, AssessmentDTO updatedAssessment) {
-        return assessmentRepository.findById(assessmentId).map(existing -> {
-            existing.setStatus(updatedAssessment.getStatus());
-            existing.setScore(updatedAssessment.getScore());
-            existing.setResult(updatedAssessment.getResult());
-            return assessmentRepository.save(existing);
-        }).orElse(null);
+    public Assessment updateAssessmentResult(String id, AssessmentDTO dto) {
+        Assessment assessment = repository.findById(id).orElse(null);
+        if (assessment != null) {
+            if (dto.getStatus() != null) assessment.setStatus(dto.getStatus());
+            if (dto.getScore() != null) assessment.setScore(dto.getScore());
+            if (dto.getRemarks() != null) assessment.setRemarks(dto.getRemarks());
+            if (dto.getResult() != null) assessment.setResult(dto.getResult());
+            repository.save(assessment);
+        }
+        return assessment;
     }
 }

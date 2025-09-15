@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 
 @Data
 public class AssessmentDTO {
-
     private String id;
 
     @NotBlank(message = "Job ID is required")
@@ -17,5 +16,7 @@ public class AssessmentDTO {
     private String status;
     private Integer score;
     private String remarks;
-    private String result;   // ✅ added this
+    private String result;
+
+    private String oaTemplateId;  // ✅ HR selects template
 }

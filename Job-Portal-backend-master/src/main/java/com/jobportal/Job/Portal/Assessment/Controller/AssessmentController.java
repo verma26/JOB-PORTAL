@@ -14,30 +14,29 @@ import java.util.List;
 public class AssessmentController {
 
     @Autowired
-    private AssessmentService assessmentService;
+    private AssessmentService service;
 
-    // HR: Assign assessment
-    @PostMapping
-    public Assessment assignAssessment(@Valid @RequestBody AssessmentDTO assessmentDTO) {
-        return assessmentService.assignAssessment(assessmentDTO);
+    // HR assigns assessment
+    @PostMapping("/assign")
+    public Assessment assignAssessment(@Valid @RequestBody AssessmentDTO dto) {
+        return service.assignAssessment(dto);
     }
 
-    // Candidate: View their assessments
+    // Candidate fetches their assessments
     @GetMapping("/candidate/{candidateId}")
-    public List<Assessment> getForCandidate(@PathVariable String candidateId) {
-        return assessmentService.getAssessmentsForCandidate(candidateId);
+    public List<Assessment> getByCandidate(@PathVariable String candidateId) {
+        return service.getAssessmentsForCandidate(candidateId);
     }
 
-    // HR: View all assessments for a job
+    // HR fetches all assessments for a job
     @GetMapping("/job/{jobId}")
-    public List<Assessment> getForJob(@PathVariable String jobId) {
-        return assessmentService.getAssessmentsForJob(jobId);
+    public List<Assessment> getByJob(@PathVariable String jobId) {
+        return service.getAssessmentsForJob(jobId);
     }
 
-    // HR: Update assessment result
-    @PutMapping("/{assessmentId}")
-    public Assessment updateResult(@PathVariable String assessmentId,
-                                   @Valid @RequestBody AssessmentDTO updatedAssessment) {
-        return assessmentService.updateAssessmentResult(assessmentId, updatedAssessment);
+    // HR updates result (score, remarks, status, pass/fail)
+    @PutMapping("/{id}")
+    public Assessment updateResult(@PathVariable String id, @RequestBody AssessmentDTO dto) {
+        return service.updateAssessmentResult(id, dto);
     }
 }

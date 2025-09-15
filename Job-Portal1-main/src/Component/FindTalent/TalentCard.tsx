@@ -29,12 +29,12 @@ const handleOffer = (status: string) => {
     let interview:any={id,applicantId:profile.id,applicationStatus:status};
     if (status === "INTERVIEWING") {
         const [hours, minutes] = time.split(":").map(Number);
-        date?.setHours(hours, minutes);     
+        date?.setHours(hours, minutes);
          interview={...interview, interviewTime: date};
     }
            changeAppStatus(interview).then((res)=>{
            if(status=="INTERVIEWING") successNotification("Interview Scheduled","Interview scheduled successfully");
-           else if(status=="OFFERED") successNotification("Offered","Offer has been sent successfully");  
+           else if(status=="OFFERED") successNotification("Offered","Offer has been sent successfully");
            else successNotification("Rejected","Application has been Rejected");
             window.location.reload();
             console.log(res);
@@ -84,7 +84,7 @@ const handleOffer = (status: string) => {
             </div>
           </div>
        }
-          
+
           <Divider color="shiraz.5" size="xs"/>
           <div className="flex items-center [&>*]:w-1/2 [&>*]:p-1">
           {
@@ -92,7 +92,7 @@ const handleOffer = (status: string) => {
             <Link to={`/talent-profile/${profile?.id}`} >
             <Button color="eucalyptus.4" variant="outline" fullWidth>Profile</Button>
             </Link>
-            
+
             <div>
                 {props.posted?<Button onClick={open} rightSection={<IconCalendarMonth className="w-5 h-5" />} color="eucalyptus.4" variant="light" fullWidth>Schedule</Button>:<Button color="eucalyptus.4" variant="light" fullWidth>Message</Button>}
             </div>
@@ -104,11 +104,11 @@ const handleOffer = (status: string) => {
             <div><Button color="eucalyptus.4" variant="light" onClick={()=>handleOffer("REJECTED")} fullWidth>Reject</Button></div>
             </>
           }
-            
+
           </div>
           {
             (props.invited || props.posted) && <Button color="eucalyptus.4" variant="filled" onClick={openApp} autoContrast fullWidth>View Application</Button>
-          } 
+          }
            <Modal opened={opened} onClose={close} radius="lg" title="Schedule Interview" centered>
                  <div className="flex flex-col gap-4 ">
                      <DateInput minDate={new Date()} value={date}  onChange={(value) => setDate(value ? new Date(value) : null)} label="Date" placeholder="Enter Date"/>

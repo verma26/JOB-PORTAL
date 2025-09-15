@@ -5,12 +5,8 @@ import com.jobportal.Job.Portal.Assessment.Entity.Assessment;
 import java.util.List;
 
 public interface AssessmentService {
-
-    Assessment assignAssessment(AssessmentDTO assessmentDTO);
-
+    Assessment assignAssessment(AssessmentDTO dto);
     List<Assessment> getAssessmentsForCandidate(String candidateId);
-
     List<Assessment> getAssessmentsForJob(String jobId);
-
-    Assessment updateAssessmentResult(String assessmentId, AssessmentDTO updatedAssessment);
+    Assessment updateAssessmentResult(String id, AssessmentDTO dto);
 }
